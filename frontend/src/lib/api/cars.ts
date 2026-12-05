@@ -1,4 +1,4 @@
-import type { Brand, CarDetail, CarFiltersState, CarSummary, Category, PageResponse } from "@/types/car";
+import type { BookedPeriod, Brand, CarDetail, CarFiltersState, CarSummary, Category, PageResponse } from "@/types/car";
 import { apiFetch, buildQuery } from "./client";
 
 export const CARS_PAGE_SIZE = 9;
@@ -34,4 +34,9 @@ export function getCategories(signal?: AbortSignal) {
 
 export function getBrands(signal?: AbortSignal) {
   return apiFetch<Brand[]>("/api/brands", { signal });
+}
+
+/** Upcoming periods during which the car is already reserved or rented. */
+export function getBookedPeriods(carId: number, signal?: AbortSignal) {
+  return apiFetch<BookedPeriod[]>(`/api/cars/${carId}/booked-periods`, { signal });
 }

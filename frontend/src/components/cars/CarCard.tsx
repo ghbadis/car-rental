@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { CalendarCheck, Cog, Fuel, Users } from "lucide-react";
@@ -8,6 +7,7 @@ import type { CarSummary } from "@/types/car";
 import { carTitle, formatPrice, FUEL_LABELS, TRANSMISSION_LABELS } from "@/lib/format";
 import { AvailabilityBadge, Rating } from "./CarBits";
 import { cn } from "@/lib/utils";
+import { CarImage } from "@/components/shared/CarImage";
 
 export function CarCard({ car, index = 0, priority = false }: { car: CarSummary; index?: number; priority?: boolean }) {
   const bookable = car.availability === "AVAILABLE";
@@ -22,10 +22,9 @@ export function CarCard({ car, index = 0, priority = false }: { car: CarSummary;
       className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-card transition-shadow duration-300 hover:shadow-card-hover"
     >
       <Link href={`/cars/${car.id}`} className="relative block aspect-[16/10] overflow-hidden bg-surface" tabIndex={-1}>
-        <Image
+        <CarImage
           src={car.mainImageUrl}
           alt={`${title} ${car.year}`}
-          fill
           priority={priority}
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className="object-cover transition-transform duration-500 group-hover:scale-105"

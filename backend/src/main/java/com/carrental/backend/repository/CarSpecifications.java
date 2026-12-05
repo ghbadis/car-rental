@@ -26,6 +26,10 @@ public final class CarSpecifications {
         return (root, query, cb) -> cb.conjunction();
     }
 
+    public static Specification<Car> notArchived() {
+        return (root, query, cb) -> cb.isFalse(root.get("archived"));
+    }
+
     public static Specification<Car> search(String term) {
         String pattern = "%" + escapeLike(term.trim().toLowerCase(Locale.ROOT)) + "%";
         return (root, query, cb) -> {
@@ -35,6 +39,14 @@ public final class CarSpecifications {
                     cb.like(cb.lower(brand.get("name")), pattern, ESCAPE),
                     cb.like(cb.lower(cb.concat(cb.concat(brand.get("name"), " "), root.get("model"))), pattern, ESCAPE));
         };
+    }
+
+    /** Back office search: brand, model or plate number. */
+    public static Specification<Car> adminSearch(String term) {
+        String pattern = "%" + escapeLike(term.trim().toLowerCase(Locale.ROOT)) + "%";
+        Specification<Car> plate = (root, query, cb) ->
+                cb.like(cb.lower(cb.coalesce(root.<String>get("plateNumber"), "")), pattern, ESCAPE);
+        return search(term).or(plate);
     }
 
     public static Specification<Car> categorySlug(String slug) {

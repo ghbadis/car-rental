@@ -1,5 +1,6 @@
 package com.carrental.backend.controller;
 
+import com.carrental.backend.dto.BookedPeriodDto;
 import com.carrental.backend.dto.CarDetailDto;
 import com.carrental.backend.dto.CarSearchCriteria;
 import com.carrental.backend.dto.CarSummaryDto;
@@ -62,5 +63,10 @@ public class CarController {
     @GetMapping("/{id}")
     public CarDetailDto byId(@PathVariable Long id) {
         return carService.getById(id);
+    }
+
+    @GetMapping("/{id}/booked-periods")
+    public List<BookedPeriodDto> bookedPeriods(@PathVariable Long id) {
+        return carService.bookedPeriods(id);
     }
 }

@@ -3,9 +3,12 @@
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { CalendarDays, Clock, Loader2, Lock, MapPin, Send, UserRound } from "lucide-react";
+import { CalendarDays, CalendarX2, Clock, Loader2, Lock, MapPin, Send, UserRound } from "lucide-react";
 import type { CarDetail } from "@/types/car";
 import { createBooking } from "@/lib/api/bookings";
+import { getBookedPeriods } from "@/lib/api/cars";
+import { useApi } from "@/hooks/use-api";
+import { formatDateTime, parseLocalDateTime } from "@/lib/format";
 import { ApiError } from "@/lib/api/client";
 import { LOCATIONS, TIME_SLOTS } from "@/lib/constants";
 import { combineDateTime, estimateRentalDays, estimateTotal, toApiDateTime, toDateInputValue } from "@/lib/pricing";
@@ -58,6 +61,14 @@ export function BookingForm({ car }: { car: CarDetail }) {
   const total = estimateTotal(car.pricePerDay, days);
   const returnLocation = values.sameReturnLocation ? values.pickupLocation : values.returnLocation;
 
+  // Periods already taken by other reservations: the server refuses overlapping requests.
+  const booked = useApi(`booked-periods:${car.id}`, (signal) => getBookedPeriods(car.id, signal));
+  const periods = booked.data ?? [];
+  const clash =
+    pickup && ret && ret > pickup
+      ? periods.find((p) => pickup < parseLocalDateTime(p.returnAt) && ret > parseLocalDateTime(p.pickupAt))
+      : undefined;
+
   const set = <K extends keyof BookingFormValues>(key: K, value: BookingFormValues[K]) => {
     const next = { ...values, [key]: value };
     setValues(next);
@@ -72,6 +83,11 @@ export function BookingForm({ car }: { car: CarDetail }) {
     setTouched(true);
     const found = validateBooking(values, maxDays);
     setErrors(found);
+    if (Object.keys(found).length === 0 && clash) {
+      toast.error("This car is already reserved during part of the selected period. Please choose other dates.");
+      document.getElementById("field-pickupDate")?.focus();
+      return;
+    }
     if (Object.keys(found).length > 0) {
       toast.error("Please correct the highlighted fields.");
       const first = Object.keys(found)[0];
@@ -169,6 +185,27 @@ export function BookingForm({ car }: { car: CarDetail }) {
                 error={errors.returnLocation} onChange={(v) => set("returnLocation", v)} className="sm:col-span-2" />
             )}
           </div>
+
+          {clash && (
+            <div role="alert" className="mt-5 rounded-xl border border-destructive/30 bg-red-50 px-4 py-3 text-sm text-destructive">
+              This car is already reserved from {formatDateTime(clash.pickupAt)} to {formatDateTime(clash.returnAt)}.
+              Please choose dates outside the periods below.
+            </div>
+          )}
+          {periods.length > 0 && (
+            <div className="mt-5 rounded-xl bg-surface px-4 py-3">
+              <p className="mb-2 flex items-center gap-2 text-sm font-semibold text-navy">
+                <CalendarX2 className="size-4 text-brand" /> Already reserved
+              </p>
+              <ul className="space-y-1 text-sm text-navy/80">
+                {periods.slice(0, 8).map((p) => (
+                  <li key={`${p.pickupAt}-${p.returnAt}`}>
+                    {formatDateTime(p.pickupAt)} → {formatDateTime(p.returnAt)}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </FormCard>
 
         <div className="rounded-2xl border border-border bg-white p-6 shadow-card">

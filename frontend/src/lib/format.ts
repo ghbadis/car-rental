@@ -33,6 +33,7 @@ export const AVAILABILITY_LABELS: Record<CarAvailability, string> = {
 export const BOOKING_STATUS_LABELS: Record<BookingStatus, string> = {
   PENDING: "Pending",
   CONFIRMED: "Confirmed",
+  IN_PROGRESS: "In progress",
   CANCELLED: "Cancelled",
   COMPLETED: "Completed",
 };

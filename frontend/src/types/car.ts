@@ -56,6 +56,12 @@ export interface CarDetail extends CarSummary {
   rentalConditions: RentalConditions;
 }
 
+/** A period during which a car is already booked (no customer data). */
+export interface BookedPeriod {
+  pickupAt: string;
+  returnAt: string;
+}
+
 export interface PageResponse<T> {
   content: T[];
   page: number;

@@ -1,6 +1,7 @@
 package com.carrental.backend.repository;
 
 import com.carrental.backend.entity.Car;
+import com.carrental.backend.entity.CarAvailability;
 import jakarta.persistence.LockModeType;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.EntityGraph;
@@ -20,7 +21,7 @@ public interface CarRepository extends JpaRepository<Car, Long>, JpaSpecificatio
     Optional<Car> findDetailedById(@Param("id") Long id);
 
     @EntityGraph(attributePaths = {"brand", "category"})
-    @Query("select c from Car c where c.featured = true order by c.rating desc nulls last, c.reviewCount desc")
+    @Query("select c from Car c where c.featured = true and c.archived = false order by c.rating desc nulls last, c.reviewCount desc")
     List<Car> findFeatured(Pageable pageable);
 
     /**
@@ -30,4 +31,18 @@ public interface CarRepository extends JpaRepository<Car, Long>, JpaSpecificatio
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select c from Car c where c.id = :id")
     Optional<Car> findByIdForUpdate(@Param("id") Long id);
+
+    long countByAvailabilityAndArchivedFalse(CarAvailability availability);
+
+    long countByArchivedFalse();
+
+    boolean existsByPlateNumberIgnoreCase(String plateNumber);
+
+    boolean existsByPlateNumberIgnoreCaseAndIdNot(String plateNumber, Long id);
+
+    @Query("""
+            select count(c) from Car c
+            where c.archived = false and c.nextServiceDate is not null and c.nextServiceDate <= :date
+            """)
+    long countServiceDueBefore(@Param("date") java.time.LocalDate date);
 }

@@ -1,6 +1,7 @@
 import type { CarSummary } from "./car";
 
-export type BookingStatus = "PENDING" | "CONFIRMED" | "CANCELLED" | "COMPLETED";
+/** IN_PROGRESS: the vehicle has been handed over to the customer. */
+export type BookingStatus = "PENDING" | "CONFIRMED" | "IN_PROGRESS" | "COMPLETED" | "CANCELLED";
 
 /** Payload sent to POST /api/bookings. Prices are never sent: the server computes them. */
 export interface BookingRequest {

@@ -1,8 +1,17 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { CarFront } from "lucide-react";
+import { Navbar } from "@/components/layout/Navbar";
+import { NavbarFallback } from "@/components/layout/NavbarFallback";
+import { Footer } from "@/components/layout/Footer";
 
 export default function NotFound() {
   return (
+    <>
+      <Suspense fallback={<NavbarFallback />}>
+        <Navbar />
+      </Suspense>
+      <main className="flex flex-1 flex-col">
     <section className="flex flex-1 items-center justify-center bg-surface px-4 py-24">
       <div className="max-w-md text-center">
         <span className="mx-auto mb-6 grid size-20 place-items-center rounded-full bg-brand-50 text-brand">
@@ -21,5 +30,8 @@ export default function NotFound() {
         </div>
       </div>
     </section>
+      </main>
+      <Footer />
+    </>
   );
 }

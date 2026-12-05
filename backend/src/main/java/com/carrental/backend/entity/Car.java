@@ -22,6 +22,7 @@ import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -114,6 +115,23 @@ public class Car {
     @Column(name = "mileage_limit_km")
     private Integer mileageLimitKm;
 
+    @Column(name = "plate_number", length = 20)
+    private String plateNumber;
+
+    /** Odometer (km), updated when the car comes back from a rental or a maintenance. */
+    @Column(name = "current_mileage", nullable = false)
+    private Integer currentMileage = 0;
+
+    @Column(name = "next_service_date")
+    private LocalDate nextServiceDate;
+
+    @Column(name = "next_service_mileage")
+    private Integer nextServiceMileage;
+
+    /** Archived cars are hidden from the catalogue and the back office but keep their history. */
+    @Column(nullable = false)
+    private boolean archived;
+
     @ElementCollection(fetch = FetchType.LAZY)
     @CollectionTable(name = "car_images", joinColumns = @JoinColumn(name = "car_id"))
     @OrderColumn(name = "position")
@@ -143,6 +161,6 @@ public class Car {
     }
 
     public boolean isBookable() {
-        return availability == CarAvailability.AVAILABLE;
+        return !archived && availability == CarAvailability.AVAILABLE;
     }
 }

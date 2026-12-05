@@ -26,6 +26,7 @@ public class BookingRateLimiter {
     private final int maxRequests;
     private final Duration window;
     private final Clock clock;
+    private final String message;
 
     @Autowired
     public BookingRateLimiter(BookingProperties properties) {
@@ -33,9 +34,15 @@ public class BookingRateLimiter {
     }
 
     BookingRateLimiter(int maxRequests, Duration window, Clock clock) {
+        this(maxRequests, window, clock, "Too many booking requests from your connection. Please try again later.");
+    }
+
+    /** Same limiter with a custom error message (also used for admin login attempts). */
+    BookingRateLimiter(int maxRequests, Duration window, Clock clock, String message) {
         this.maxRequests = maxRequests;
         this.window = window;
         this.clock = clock;
+        this.message = message;
     }
 
     public void check(String clientKey) {
@@ -56,8 +63,7 @@ public class BookingRateLimiter {
             }
             if (deque.size() >= maxRequests) {
                 long retryAfter = Math.max(1, Duration.between(now, deque.peekFirst().plus(window)).toSeconds());
-                throw new TooManyRequestsException(
-                        "Too many booking requests from your connection. Please try again later.", retryAfter);
+                throw new TooManyRequestsException(message, retryAfter);
             }
             deque.addLast(now);
         }

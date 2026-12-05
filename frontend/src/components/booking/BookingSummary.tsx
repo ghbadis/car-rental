@@ -1,7 +1,7 @@
-import Image from "next/image";
 import { CalendarClock, Cog, Fuel, Info, MapPin, Users } from "lucide-react";
 import type { CarSummary } from "@/types/car";
 import { carTitle, formatDateTime, formatPrice, FUEL_LABELS, TRANSMISSION_LABELS } from "@/lib/format";
+import { CarImage } from "@/components/shared/CarImage";
 
 interface Props {
   car: CarSummary;
@@ -17,7 +17,7 @@ export function BookingSummary({ car, pickup, ret, pickupLocation, returnLocatio
   return (
     <div className="overflow-hidden rounded-3xl border border-border bg-white shadow-card-hover">
       <div className="relative aspect-[16/10] bg-surface">
-        <Image src={car.mainImageUrl} alt={carTitle(car)} fill sizes="(max-width: 1024px) 100vw, 400px" className="object-cover" />
+        <CarImage src={car.mainImageUrl} alt={carTitle(car)} sizes="(max-width: 1024px) 100vw, 400px" className="object-cover" />
         <span className="absolute top-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-navy shadow-sm">
           {car.category.name}
         </span>

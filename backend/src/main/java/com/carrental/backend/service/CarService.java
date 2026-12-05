@@ -1,12 +1,14 @@
 package com.carrental.backend.service;
 
 import com.carrental.backend.config.BookingProperties;
+import com.carrental.backend.dto.BookedPeriodDto;
 import com.carrental.backend.dto.CarDetailDto;
 import com.carrental.backend.dto.CarSearchCriteria;
 import com.carrental.backend.dto.CarSummaryDto;
 import com.carrental.backend.dto.PageResponse;
 import com.carrental.backend.entity.Car;
 import com.carrental.backend.exception.ResourceNotFoundException;
+import com.carrental.backend.repository.BookingRepository;
 import com.carrental.backend.repository.CarRepository;
 import com.carrental.backend.repository.CarSpecifications;
 import lombok.RequiredArgsConstructor;
@@ -18,6 +20,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -30,6 +33,7 @@ public class CarService {
 
     private final CarRepository carRepository;
     private final BookingProperties bookingProperties;
+    private final BookingRepository bookingRepository;
 
     public PageResponse<CarSummaryDto> search(CarSearchCriteria criteria, int page, int size) {
         int safePage = Math.max(page, 0);
@@ -47,12 +51,24 @@ public class CarService {
 
     public CarDetailDto getById(Long id) {
         Car car = carRepository.findDetailedById(id)
+                .filter(c -> !c.isArchived())
                 .orElseThrow(() -> new ResourceNotFoundException("Car not found"));
         return CarMapper.toDetail(car, bookingProperties.maxRentalDays());
     }
 
+    /** Upcoming periods during which the car cannot be booked (no customer data is exposed). */
+    public List<BookedPeriodDto> bookedPeriods(Long carId) {
+        if (!carRepository.existsById(carId)) {
+            throw new ResourceNotFoundException("Car not found");
+        }
+        return bookingRepository.findBlockingPeriods(carId, BookingService.BLOCKING_STATUSES, LocalDateTime.now())
+                .stream()
+                .map(b -> new BookedPeriodDto(b.getPickupAt(), b.getReturnAt()))
+                .toList();
+    }
+
     private Specification<Car> toSpecification(CarSearchCriteria c) {
-        Specification<Car> spec = CarSpecifications.all();
+        Specification<Car> spec = CarSpecifications.notArchived();
         if (StringUtils.hasText(c.search())) {
             spec = spec.and(CarSpecifications.search(c.search()));
         }

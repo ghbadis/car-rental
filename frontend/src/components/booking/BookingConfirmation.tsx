@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { use, useState } from "react";
 import { motion } from "framer-motion";
@@ -12,10 +11,12 @@ import { ErrorState } from "@/components/shared/ErrorState";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { BookingStatus } from "@/types/booking";
 import { cn } from "@/lib/utils";
+import { CarImage } from "@/components/shared/CarImage";
 
 const STATUS_STYLES: Record<BookingStatus, string> = {
   PENDING: "bg-amber-100 text-amber-800 ring-amber-200",
   CONFIRMED: "bg-green-100 text-green-800 ring-green-200",
+  IN_PROGRESS: "bg-sky-100 text-sky-800 ring-sky-200",
   CANCELLED: "bg-red-100 text-red-800 ring-red-200",
   COMPLETED: "bg-slate-100 text-slate-700 ring-slate-200",
 };
@@ -120,7 +121,7 @@ export function BookingConfirmation({ params }: { params: Promise<{ reference: s
         <div className="grid gap-0 md:grid-cols-[1fr_1.1fr]">
           <div className="border-border p-6 sm:p-8 md:border-r">
             <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-surface">
-              <Image src={b.car.mainImageUrl} alt={carTitle(b.car)} fill sizes="(max-width: 768px) 100vw, 420px" className="object-cover" />
+              <CarImage src={b.car.mainImageUrl} alt={carTitle(b.car)} sizes="(max-width: 768px) 100vw, 420px" className="object-cover" />
             </div>
             <h3 className="mt-4 font-heading text-xl font-extrabold text-navy">{carTitle(b.car)}</h3>
             <p className="text-sm text-ink-muted">

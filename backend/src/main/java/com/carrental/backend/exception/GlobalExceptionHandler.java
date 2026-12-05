@@ -48,6 +48,21 @@ public class GlobalExceptionHandler {
         return build(HttpStatus.BAD_REQUEST, ex.getMessage(), req, ex.getFieldErrors());
     }
 
+    @ExceptionHandler(ConflictException.class)
+    ResponseEntity<ApiError> genericConflict(ConflictException ex, HttpServletRequest req) {
+        return build(HttpStatus.CONFLICT, ex.getMessage(), req, null);
+    }
+
+    @ExceptionHandler(InvalidFieldException.class)
+    ResponseEntity<ApiError> invalidField(InvalidFieldException ex, HttpServletRequest req) {
+        return build(HttpStatus.BAD_REQUEST, ex.getMessage(), req, ex.getFieldErrors());
+    }
+
+    @ExceptionHandler(InvalidCredentialsException.class)
+    ResponseEntity<ApiError> badCredentials(InvalidCredentialsException ex, HttpServletRequest req) {
+        return build(HttpStatus.UNAUTHORIZED, ex.getMessage(), req, null);
+    }
+
     @ExceptionHandler(TooManyRequestsException.class)
     ResponseEntity<ApiError> tooMany(TooManyRequestsException ex, HttpServletRequest req) {
         ApiError body = error(HttpStatus.TOO_MANY_REQUESTS, ex.getMessage(), req, null);

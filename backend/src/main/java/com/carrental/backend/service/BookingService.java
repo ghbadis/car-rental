@@ -27,8 +27,12 @@ import java.util.Set;
 @RequiredArgsConstructor
 public class BookingService {
 
-    /** Bookings in these statuses block the vehicle for their period. */
-    private static final Set<BookingStatus> BLOCKING_STATUSES = EnumSet.of(BookingStatus.CONFIRMED);
+    /**
+     * Bookings in these statuses block the vehicle for their period: as soon as a request is
+     * submitted, nobody else can book the same car for an overlapping period.
+     */
+    public static final Set<BookingStatus> BLOCKING_STATUSES =
+            EnumSet.of(BookingStatus.PENDING, BookingStatus.CONFIRMED, BookingStatus.IN_PROGRESS);
     private static final int MAX_REFERENCE_ATTEMPTS = 5;
 
     private final BookingRepository bookingRepository;
@@ -36,6 +40,7 @@ public class BookingService {
     private final BookingReferenceGenerator referenceGenerator;
     private final BookingRateLimiter rateLimiter;
     private final BookingProperties properties;
+    private final NotificationService notificationService;
 
     @Transactional
     public BookingResponse create(BookingRequest request, String clientKey) {
@@ -52,15 +57,16 @@ public class BookingService {
         if (!car.isBookable()) {
             throw new BookingConflictException("This vehicle is currently not available for booking");
         }
+        if (bookingRepository.existsDuplicatePending(car.getId(), request.email().trim().toLowerCase(Locale.ROOT),
+                pickupAt, returnAt)) {
+            throw new BookingConflictException(
+                    "A booking request for this vehicle and period has already been submitted with this email.");
+        }
         if (bookingRepository.existsOverlapping(car.getId(), pickupAt, returnAt, BLOCKING_STATUSES)) {
             throw new BookingConflictException(
                     "This vehicle is already booked for the selected period. Please choose other dates or another vehicle.");
         }
         String email = request.email().trim().toLowerCase(Locale.ROOT);
-        if (bookingRepository.existsDuplicatePending(car.getId(), email, pickupAt, returnAt)) {
-            throw new BookingConflictException(
-                    "A booking request for this vehicle and period has already been submitted with this email.");
-        }
 
         // Price is always derived from the server-side daily rate, never from client input.
         int days = BookingPricing.rentalDays(pickupAt, returnAt);
@@ -84,7 +90,9 @@ public class BookingService {
         booking.setTotalPrice(BookingPricing.total(dailyRate, days));
         booking.setStatus(BookingStatus.PENDING);
 
-        return toResponse(bookingRepository.save(booking));
+        Booking saved = bookingRepository.save(booking);
+        notificationService.bookingCreated(saved);
+        return toResponse(saved);
     }
 
     @Transactional(readOnly = true)

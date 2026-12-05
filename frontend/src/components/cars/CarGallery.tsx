@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { CarImage } from "@/components/shared/CarImage";
 
 export function CarGallery({ images, alt }: { images: string[]; alt: string }) {
   const [index, setIndex] = useState(0);
@@ -23,10 +23,9 @@ export function CarGallery({ images, alt }: { images: string[]; alt: string }) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
           >
-            <Image
+            <CarImage
               src={images[index]}
               alt={`${alt} – photo ${index + 1} of ${count}`}
-              fill
               priority={index === 0}
               sizes="(max-width: 1024px) 100vw, 60vw"
               className="object-cover"
@@ -73,7 +72,7 @@ export function CarGallery({ images, alt }: { images: string[]; alt: string }) {
                 i === index ? "border-brand shadow-brand" : "border-transparent opacity-70 hover:opacity-100",
               )}
             >
-              <Image src={src} alt="" fill sizes="160px" className="object-cover" />
+              <CarImage src={src} alt="" sizes="160px" className="object-cover" />
             </button>
           ))}
         </div>

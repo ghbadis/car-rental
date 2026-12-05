@@ -80,6 +80,34 @@ public class Booking {
     @Column(nullable = false, length = 20)
     private BookingStatus status = BookingStatus.PENDING;
 
+    /** Real handover / return times, recorded by staff. */
+    @Column(name = "actual_pickup_at")
+    private LocalDateTime actualPickupAt;
+
+    @Column(name = "actual_return_at")
+    private LocalDateTime actualReturnAt;
+
+    /** Odometer readings at handover and at return (km). */
+    @Column(name = "start_mileage")
+    private Integer startMileage;
+
+    @Column(name = "end_mileage")
+    private Integer endMileage;
+
+    @Column(name = "reminder_sent_at")
+    private Instant reminderSentAt;
+
+    @Column(name = "late_notified_at")
+    private Instant lateNotifiedAt;
+
+    /** Staff member who made the latest status change (null while untouched). */
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "status_changed_by_id")
+    private AdminUser statusChangedBy;
+
+    @Column(name = "status_changed_at")
+    private Instant statusChangedAt;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
@@ -94,5 +122,10 @@ public class Booking {
     @PreUpdate
     void onUpdate() {
         updatedAt = Instant.now();
+    }
+
+    /** Kilometres driven during the rental, once both readings are known. */
+    public Integer getDistanceKm() {
+        return startMileage != null && endMileage != null ? endMileage - startMileage : null;
     }
 }
