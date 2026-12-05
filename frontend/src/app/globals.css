@@ -1,0 +1,112 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-montserrat);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Brand palette */
+  --color-brand: #ff6900;
+  --color-brand-600: #e85f00;
+  --color-brand-700: #c94f00;
+  --color-brand-50: #fff4ec;
+  --color-brand-100: #ffe6d4;
+  --color-navy: #172033;
+  --color-navy-800: #1f2a42;
+  --color-navy-700: #2b3854;
+  --color-ink-muted: #5b6475;
+  --color-surface: #f6f7f9;
+  --color-success: #1fa55a;
+
+  --shadow-card: 0 1px 2px rgb(23 32 51 / 0.04), 0 8px 24px -8px rgb(23 32 51 / 0.12);
+  --shadow-card-hover: 0 2px 4px rgb(23 32 51 / 0.05), 0 22px 40px -14px rgb(23 32 51 / 0.22);
+  --shadow-brand: 0 10px 24px -8px rgb(255 105 0 / 0.55);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Light-only brand theme (the reference design has no dark mode). */
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #172033;
+  --card: #ffffff;
+  --card-foreground: #172033;
+  --popover: #ffffff;
+  --popover-foreground: #172033;
+  --primary: #ff6900;
+  --primary-foreground: #ffffff;
+  --secondary: #f2f4f7;
+  --secondary-foreground: #172033;
+  --muted: #f2f4f7;
+  --muted-foreground: #5b6475;
+  --accent: #fff4ec;
+  --accent-foreground: #c94f00;
+  --destructive: #dc2626;
+  --border: #e6e8ee;
+  --input: #dfe2e8;
+  --ring: #ff6900;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans scroll-smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading tracking-tight;
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  ::selection {
+    background: #ffe6d4;
+    color: #172033;
+  }
+}
+
+@layer utilities {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

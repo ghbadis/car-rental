@@ -1,0 +1,42 @@
+Vehicle photos from Wikimedia Commons (file | title | author | license | source)
+
+bmw-320i-1.jpg | File:BMW 320i M Sport (G20) front.jpg | Tokumeigakarinoaoshima | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:BMW_320i_M_Sport_(G20)_front.jpg
+bmw-320i-2.jpg | File:BMW 320i M Sport (G20) rear.jpg | Tokumeigakarinoaoshima | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:BMW_320i_M_Sport_(G20)_rear.jpg
+bmw-320i-3.jpg | File:BMW G20 320i Luxury Line Alpine White (1).jpg | Damian B Oh | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:BMW_G20_320i_Luxury_Line_Alpine_White_(1).jpg
+mercedes-c-class-1.jpg | File:MERCEDES-BENZ C-CLASS LWB (W206) China (12).jpg | Dinkun Chen | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:MERCEDES-BENZ_C-CLASS_LWB_(W206)_China_(12).jpg
+mercedes-c-class-2.jpg | File:MERCEDES-BENZ C-CLASS LWB (W206) China (13).jpg | Dinkun Chen | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:MERCEDES-BENZ_C-CLASS_LWB_(W206)_China_(13).jpg
+mercedes-c-class-3.jpg | File:MERCEDES-BENZ C-CLASS LWB (W206) China (16).jpg | Dinkun Chen | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:MERCEDES-BENZ_C-CLASS_LWB_(W206)_China_(16).jpg
+audi-q5-1.jpg | File:Audi Q5 FY Facelift IMG 4139.jpg | Alexander Migl | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Audi_Q5_FY_Facelift_IMG_4139.jpg
+audi-q5-2.jpg | File:Audi Q5 FY 50 TFSI e Facelift IMG 5284.jpg | Alexander Migl | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Audi_Q5_FY_50_TFSI_e_Facelift_IMG_5284.jpg
+audi-q5-3.jpg | File:Audi Q5 (FY) Washington DC Metro Area, USA (14).jpg | OWS Photography | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Audi_Q5_(FY)_Washington_DC_Metro_Area,_USA_(14).jpg
+range-rover-evoque-1.jpg | File:Range Rover Evoque (L551) 1X7A1765.jpg | Alexander-93 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Range_Rover_Evoque_(L551)_1X7A1765.jpg
+range-rover-evoque-2.jpg | File:Range Rover Evoque (L551) 1X7A1767.jpg | Alexander-93 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Range_Rover_Evoque_(L551)_1X7A1767.jpg
+range-rover-evoque-3.jpg | File:Range Rover Evoque (L551) IMG 9465 (cropped).jpg | Alexander-93 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Range_Rover_Evoque_(L551)_IMG_9465_(cropped).jpg
+range-rover-evoque-4.jpg | File:2023 Range Rover Evoque (L551) IMG 3586.jpg | Alexander Migl | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:2023_Range_Rover_Evoque_(L551)_IMG_3586.jpg
+vw-golf-1.jpg | File:Volkswagen Golf VIII Facelift IMG 8947.jpg | Alexander-93 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Volkswagen_Golf_VIII_Facelift_IMG_8947.jpg
+vw-golf-2.jpg | File:Volkswagen Golf VIII 1X7A0164.jpg | Alexander Migl | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Volkswagen_Golf_VIII_1X7A0164.jpg
+vw-golf-3.jpg | File:Volkswagen Golf VIII 1X7A0353.jpg | Alexander Migl | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Volkswagen_Golf_VIII_1X7A0353.jpg
+peugeot-208-1.jpg | File:Peugeot 208 II GT Line rouge (avant).jpg | Futurhit12 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Peugeot_208_II_GT_Line_rouge_(avant).jpg
+peugeot-208-2.jpg | File:Peugeot 208 II GT Line rouge (arrière).jpg | Futurhit12 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Peugeot_208_II_GT_Line_rouge_(arri%C3%A8re).jpg
+tesla-model-3-1.jpg | File:Tesla Model 3 2021 facelift.jpg | Jengtingchen | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Tesla_Model_3_2021_facelift.jpg
+tesla-model-3-2.jpg | File:2024 Tesla Model 3 Highland Performance AWD.jpg | Chanokchon | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:2024_Tesla_Model_3_Highland_Performance_AWD.jpg
+tesla-model-3-3.jpg | File:2024 Tesla Model 3 Highland Performance AWD (Rear).jpg | Chanokchon | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:2024_Tesla_Model_3_Highland_Performance_AWD_(Rear).jpg
+audi-q3-1.jpg | File:Moscow, Audi Q3 TFSI orange, Mar 2026 01.jpg | Retired electrician | CC0 | https://commons.wikimedia.org/wiki/File:Moscow,_Audi_Q3_TFSI_orange,_Mar_2026_01.jpg
+audi-q3-2.jpg | File:Moscow, Audi Q3 orange, July 2026 02.jpg | Retired electrician | CC0 | https://commons.wikimedia.org/wiki/File:Moscow,_Audi_Q3_orange,_July_2026_02.jpg
+toyota-rav4-1.jpg | File:Toyota RAV4 Hybrid (XA50) DSC 2709 (cropped).jpg | Alexander Migl | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Toyota_RAV4_Hybrid_(XA50)_DSC_2709_(cropped).jpg
+toyota-rav4-2.jpg | File:Toyota RAV4 Plug-in Hybrid GR Sport IMG 9891.jpg | Alexander-93 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Toyota_RAV4_Plug-in_Hybrid_GR_Sport_IMG_9891.jpg
+toyota-rav4-3.jpg | File:Toyota RAV4 Plug-in Hybrid GR Sport IMG 9896.jpg | Alexander-93 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Toyota_RAV4_Plug-in_Hybrid_GR_Sport_IMG_9896.jpg
+mercedes-v-class-1.jpg | File:2023 Mercedes-Benz V-Class 300d (W447) IMG 9812.jpg | Alexander-93 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:2023_Mercedes-Benz_V-Class_300d_(W447)_IMG_9812.jpg
+mercedes-v-class-2.jpg | File:2023 Mercedes-Benz V-Class 300d (W447) IMG 9814.jpg | Alexander-93 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:2023_Mercedes-Benz_V-Class_300d_(W447)_IMG_9814.jpg
+mercedes-v-class-3.jpg | File:2019 Mercedes-Benz V-Class (W447) 1X7A1743.jpg | Alexander-93 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:2019_Mercedes-Benz_V-Class_(W447)_1X7A1743.jpg
+renault-clio-1.jpg | File:Renault Clio V 1X7A0392.jpg | Alexander Migl | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Renault_Clio_V_1X7A0392.jpg
+renault-clio-2.jpg | File:Renault Clio V 1X7A0393.jpg | Alexander Migl | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Renault_Clio_V_1X7A0393.jpg
+renault-clio-3.jpg | File:Renault Clio V 1X7A1980.jpg | Alexander-93 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Renault_Clio_V_1X7A1980.jpg
+toyota-corolla-1.jpg | File:Toyota Corolla Hybrid Sedan, GIMS 2019, Le Grand-Saconnex (GIMS1338).jpg | Matti Blume | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Toyota_Corolla_Hybrid_Sedan,_GIMS_2019,_Le_Grand-Saconnex_(GIMS1338).jpg
+toyota-corolla-2.jpg | File:Toyota Corolla sedan E210 hydrid.jpg | Mateusmatsuda | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Toyota_Corolla_sedan_E210_hydrid.jpg
+toyota-corolla-3.jpg | File:Toyota Corolla E210 sedan hybrid rear.jpg | Mateusmatsuda | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Toyota_Corolla_E210_sedan_hybrid_rear.jpg
+kia-sportage-1.jpg | File:Kia Sportage (NQ5) 1X7A0319.jpg | Alexander Migl | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kia_Sportage_(NQ5)_1X7A0319.jpg
+kia-sportage-2.jpg | File:Kia Sportage (NQ5) 1X7A0326.jpg | Alexander Migl | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kia_Sportage_(NQ5)_1X7A0326.jpg
+kia-sportage-3.jpg | File:Kia Sportage (NQ5) 1X7A0328.jpg | Alexander Migl | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kia_Sportage_(NQ5)_1X7A0328.jpg
+
+hero/hero-suv.png | derived from audi-q3-2.jpg (background removed, roof rack removed) | see audi-q3-2.jpg entry above | CC0
